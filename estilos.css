@@ -144,7 +144,7 @@ legend,label:not(.opcion),.etq{display:block;font-weight:500;margin-bottom:.7rem
 .panel h4{font-size:1.5rem;margin-bottom:.4rem}
 table{width:100%;border-collapse:collapse;margin:1.2rem 0}
 th{text-align:left;font-weight:500;font-size:.9375rem}
-td,th{padding:.65rem .5rem;border-bottom:1px solid var(--linea);vertical-align:top;overflow-wrap:anywhere}
+td,th{padding:.65rem .5rem;border-bottom:1px solid var(--linea);vertical-align:top;white-space:nowrap}td:nth-child(2){white-space:normal;overflow-wrap:anywhere;width:100%}
 td:last-child,th:last-child{text-align:right}
 td small{display:block;font-size:.9375rem}
 .nueva td{background:var(--revoque);font-weight:600}
