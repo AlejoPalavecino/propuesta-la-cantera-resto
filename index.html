@@ -7,137 +7,133 @@
 <meta name="description" content="Comida casera camino al Manzano Histórico. Abrimos sábados y domingos al mediodía. Mirá la carta, cómo llegar y reservá tu mesa.">
 <!-- Es una demo: que no compita en Google con la ficha real del restaurante -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#35182F">
+<meta name="theme-color" content="#22302A">
 <meta property="og:title" content="La Cantera Restó">
 <meta property="og:description" content="Comida casera camino al Manzano Histórico. Sábados y domingos al mediodía.">
+<meta property="og:image" content="https://alejopalavecino.github.io/propuesta-la-cantera-resto/assets/fotos/compartir.jpg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <link rel="icon" href="assets/icono.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/sansita-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilos.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
-<p class="demo">Demo de Cumbres Digitales. La carta y las reservas son de muestra.</p>
 
-<header class="cabecera">
-  <a class="marca" href="#inicio">La Cantera <span>Restó</span></a>
+<header class="cabecera" id="cabecera">
+  <a class="marca" href="#inicio">La Cantera</a>
   <nav aria-label="Principal">
-    <a href="#carta">Carta</a>
-    <a href="#llegar">Cómo llegar</a>
-    <a class="boton" href="#reservar">Reservar mesa</a>
+    <a class="sub nav-carta" href="#carta">Carta</a>
+    <a class="sub nav-llegar" href="#llegar">Cómo llegar</a>
+    <a class="boton" href="#reservar"><span>Reservar mesa</span></a>
   </nav>
 </header>
 
 <main id="contenido">
   <section class="portada" id="inicio">
-    <div class="portada-texto">
-      <h1>Comida casera al pie de la cordillera</h1>
-      <p>Un restó de familia camino al Manzano Histórico. Abrimos dos mediodías por semana.</p>
+    <div class="portada-fija">
+      <div class="portada-foto" id="frente"><img src="assets/fotos/frente-2000.webp" srcset="assets/fotos/frente-1100.webp 1100w, assets/fotos/frente-2000.webp 2000w" sizes="(max-width:700px) 210vw, 100vw" width="2000" height="1420" fetchpriority="high" alt="El frente de La Cantera al atardecer, con guirnaldas de luces y el cerro detrás"></div>
+      <div class="portada-texto" id="portada-texto">
+        <h1>Mediodías de montaña</h1>
+        <p>Comida casera en Los Chacayes, camino al Manzano Histórico.</p>
+      </div>
     </div>
-    <img class="paisaje" src="assets/cordillera.svg" alt="Ilustración de una casa de piedra con horno de barro y álamos frente a la cordillera nevada">
-    <div class="pirca" role="group" aria-label="Días de apertura">
-      <span class="piedra p1"><abbr title="Lunes: cerrado">Lun</abbr></span>
-      <span class="piedra p2"><abbr title="Martes: cerrado">Mar</abbr></span>
-      <span class="piedra p3"><abbr title="Miércoles: cerrado">Mié</abbr></span>
-      <span class="piedra p4"><abbr title="Jueves: cerrado">Jue</abbr></span>
-      <span class="piedra p5"><abbr title="Viernes: cerrado">Vie</abbr></span>
-      <button class="piedra abierta p6" type="button" data-dia="6"><strong>Sábado</strong><span>13 a 15:45</span><em>Elegir sábado</em></button>
-      <button class="piedra abierta p7" type="button" data-dia="0"><strong>Domingo</strong><span>12:30 a 15:45</span><em>Elegir domingo</em></button>
+  </section>
+
+  <section class="casa" aria-labelledby="t-casa">
+    <h2 id="t-casa">Una familia que cocina, atiende y abre sus puertas dos mediodías por semana.</h2>
+    <figure class="cartel marco"><img src="assets/fotos/cartel-1010.webp" width="1010" height="368" loading="lazy" alt="Cartel de madera de La Cantera con las letras hechas en piedra"></figure>
+    <div class="dias" role="group" aria-label="Días y horarios">
+      <button type="button" data-dia="6"><strong>Sábado</strong><span>13 a 15:45</span><em>Reservar</em></button>
+      <button type="button" data-dia="0"><strong>Domingo</strong><span>12:30 a 15:45</span><em>Reservar</em></button>
     </div>
   </section>
 
   <section class="mesa" aria-labelledby="t-mesa">
-    <div class="mesa-intro">
-      <h2 id="t-mesa">Apenas te sentás, llega el pan</h2>
-      <p>Casero, con pasta de ajo, berenjenas al escabeche y un vermú para arrancar. Va por cuenta de la casa.</p>
+    <figure class="m-pan"><button class="marco ampliar" type="button" aria-label="Ampliar foto de la tabla de bienvenida"><img src="assets/fotos/pan-1311.webp" srcset="assets/fotos/pan-760.webp 760w, assets/fotos/pan-1311.webp 1311w" sizes="(max-width:800px) 100vw, 60vw" width="1311" height="983" loading="lazy" alt="Tabla con pan casero, dos escabeches y cuatro vasos de aperitivo"></button></figure>
+    <div class="m-texto">
+      <h2 id="t-mesa">Primero, el pan</h2>
+      <p>Apenas te sentás llega una tabla con pan casero, algo para untar y un aperitivo. Invita la casa.</p>
     </div>
-    <img class="pan" src="assets/pan.svg" width="560" height="380" alt="Tabla de piedra con pan casero, pasta de ajo, berenjenas al escabeche y un vermú">
-    <figure class="f-emp"><img src="assets/empanadas.svg" width="500" height="340" alt="" loading="lazy"><figcaption><b>Empanadas de carne</b>Salen del horno de barro.</figcaption></figure>
-    <figure class="f-rav"><img src="assets/ravioles.svg" width="540" height="550" alt="" loading="lazy"><figcaption><b>Ravioles de osobuco</b>Amasados a mano. Se repiten en las reseñas de quienes vinieron.</figcaption></figure>
-    <figure class="f-flan"><img src="assets/flan.svg" width="360" height="370" alt="" loading="lazy"><figcaption><b>Flan casero</b>Para cerrar la sobremesa.</figcaption></figure>
+    <figure class="m-noquis"><button class="marco ampliar" type="button" aria-label="Ampliar foto de los ñoquis"><img src="assets/fotos/plato-noquis.webp" width="786" height="983" loading="lazy" alt="Plato de ñoquis con salsa de carne"></button><figcaption>Después, un plato abundante. Ñoquis con salsa de carne.</figcaption></figure>
+    <figure class="m-flan"><button class="marco ampliar" type="button" aria-label="Ampliar foto del flan"><img src="assets/fotos/flan-1311.webp" srcset="assets/fotos/flan-760.webp 730w, assets/fotos/flan-1311.webp 1259w" sizes="(max-width:800px) 100vw, 45vw" width="1259" height="943" loading="lazy" alt="Flan casero servido con hilos de caramelo"></button><figcaption>Y para la sobremesa, flan casero con hilos de caramelo.</figcaption></figure>
   </section>
 
   <section class="carta" id="carta" aria-labelledby="t-carta">
-    <div class="carta-lado">
+    <div class="carta-foto" aria-hidden="true"><div class="visor" id="visor"></div><p id="visor-pie"></p></div>
+    <div class="carta-cuerpo">
       <h2 id="t-carta">La carta</h2>
-      <p>Cocinamos para el fin de semana y algunos platos se terminan. Si venís por uno en particular, llegá temprano o avisanos al reservar.</p>
-      <p>Hay opciones sin gluten. Contanos en la reserva así las preparamos. Tu perro también puede venir.</p>
-      <p class="nota">Carta de muestra, armada con platos que aparecen en las reseñas. Faltan los precios y los platos que el restaurante quiera sumar.</p>
+      <div id="lista-carta"></div>
+      <div class="carta-notas">
+        <p>Hay opciones sin gluten: contanos al reservar. Tu perro también puede venir.</p>
+        <p>Algunos platos se terminan temprano. Si venís por uno en particular, avisanos.</p>
+        <p class="nota">Carta de muestra, armada con reseñas y fotos públicas. El restaurante completa los platos y los precios.</p>
+      </div>
     </div>
-    <div class="carta-lista" id="lista-carta"></div>
   </section>
 
   <section class="reservar" id="reservar" aria-labelledby="t-res">
-    <div class="res-cab">
+    <div class="res-foto marco"><img src="assets/fotos/copa-1100.webp" width="1100" height="1528" loading="lazy" alt="Copa de vino tinto sobre una mesa junto a la ventana"></div>
+    <div class="res-cuerpo">
       <h2 id="t-res">Reservá tu mesa</h2>
-      <p>Elegí el día y cuántos son. Te lleva menos de un minuto.</p>
-    </div>
-    <form id="form" novalidate>
-      <fieldset><legend>Día</legend><div class="fechas" id="fechas"></div></fieldset>
-      <fieldset><legend>Hora de llegada</legend><div class="horas" id="horas"></div></fieldset>
-      <div class="fila">
-        <div class="campo personas" role="group" aria-labelledby="l-per">
+      <form id="form" novalidate>
+        <fieldset><legend>Día</legend><div class="fechas" id="fechas"></div></fieldset>
+        <fieldset><legend>Hora de llegada</legend><div class="horas" id="horas"></div></fieldset>
+        <div class="personas" role="group" aria-labelledby="l-per">
           <span class="etq" id="l-per">Personas</span>
           <div class="paso"><button type="button" id="menos" aria-label="Una persona menos">−</button><output id="personas" aria-live="polite">2</output><button type="button" id="mas" aria-label="Una persona más">+</button></div>
         </div>
-        <div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" aria-describedby="e-nombre"><p class="error" id="e-nombre" hidden>Escribí un nombre para la reserva.</p></div>
-        <div class="campo"><label for="tel">WhatsApp</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="e-tel"><p class="error" id="e-tel" hidden>Escribí el número con código de área, por ejemplo 261 555 0000.</p></div>
-      </div>
-      <div class="campo"><label for="obs">Algo que tengamos que saber <small>(opcional)</small></label><input id="obs" name="obs" placeholder="Celiaquía, silla para bebé, venimos con perro"></div>
-      <button class="boton grande" type="submit" id="enviar">Reservar mesa</button>
-    </form>
-    <div class="listo" id="listo" tabindex="-1" hidden>
-      <div class="ticket">
+        <div class="fila">
+          <div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" aria-describedby="e-nombre"><p class="error" id="e-nombre" hidden>Escribí un nombre para la reserva.</p></div>
+          <div class="campo"><label for="tel">WhatsApp</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="e-tel"><p class="error" id="e-tel" hidden>Escribí el número con código de área, por ejemplo 261 555 0000.</p></div>
+        </div>
+        <div class="campo"><label for="obs">Algo que tengamos que saber (opcional)</label><input id="obs" name="obs" placeholder="Celiaquía, silla para bebé, venimos con perro"></div>
+        <button class="boton grande" type="submit" id="enviar"><span>Reservar mesa</span></button>
+      </form>
+      <div class="listo" id="listo" tabindex="-1" hidden>
+        <svg class="tilde" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28"/><path d="m18 31 9 9 16-19"/></svg>
         <h3 id="ok-titulo"></h3>
         <p id="ok-detalle"></p>
-        <button class="enlace" type="button" id="otra">Cambiar la reserva</button>
-      </div>
-      <div class="panel">
-        <h3>Lo que ve La Cantera</h3>
-        <p id="panel-total"></p>
-        <table><thead><tr><th scope="col">Hora</th><th scope="col">Nombre</th><th scope="col">Personas</th></tr></thead><tbody id="panel-filas"></tbody></table>
-        <p class="nota">Ejemplo de la planilla del restaurante. En esta demo no se envía ni se guarda ningún dato.</p>
+        <button class="sub enlace" type="button" id="otra">Cambiar la reserva</button>
+        <div class="panel">
+          <h4>Así la recibe el restaurante</h4>
+          <p id="panel-total"></p>
+          <table><thead><tr><th scope="col">Hora</th><th scope="col">Nombre</th><th scope="col">Personas</th></tr></thead><tbody id="panel-filas"></tbody></table>
+          <p class="nota">Planilla de ejemplo. En esta demo no se envía ni se guarda ningún dato.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="llegar" id="llegar" aria-labelledby="t-lle">
-    <div class="lle-texto">
-      <h2 id="t-lle">Cómo llegar</h2>
-      <p>Desde Tunuyán, tomá la Ruta Provincial 94 hacia la montaña, en dirección al Manzano Histórico. Estamos en Los Chacayes.</p>
-      <div class="acciones">
-        <a class="boton" href="https://www.google.com/maps/dir/?api=1&destination=-33.602778,-69.374611" target="_blank" rel="noopener">Abrir en Google Maps</a>
-        <a class="boton claro" href="https://waze.com/ul?ll=-33.602778,-69.374611&navigate=yes" target="_blank" rel="noopener">Abrir en Waze</a>
+    <div class="panorama" id="panorama"><img src="assets/fotos/vinedo-2400.webp" srcset="assets/fotos/vinedo-1200.webp 1200w, assets/fotos/vinedo-2400.webp 2400w" sizes="(max-width:700px) 160vw, 100vw" width="2400" height="1350" loading="lazy" alt="Viñedos mendocinos con la cordillera de los Andes nevada al fondo"></div>
+    <div class="lle-grilla">
+      <div class="lle-texto">
+        <h2 id="t-lle">El camino ya es parte del paseo</h2>
+        <p>Desde Tunuyán, tomá la Ruta Provincial 94 hacia la montaña, en dirección al Manzano Histórico. Estamos en Los Chacayes.</p>
+        <div class="acciones">
+          <a class="boton" href="https://www.google.com/maps/dir/?api=1&destination=-33.602778,-69.374611" target="_blank" rel="noopener"><span>Abrir en Google Maps</span></a>
+          <a class="sub" href="https://waze.com/ul?ll=-33.602778,-69.374611&navigate=yes" target="_blank" rel="noopener">Abrir en Waze</a>
+        </div>
+        <p class="coord"><span id="coord">-33.602778, -69.374611</span><button class="sub enlace" type="button" id="copiar">Copiar coordenadas</button></p>
       </div>
-      <p class="coord">Coordenadas: <span id="coord">-33.602778, -69.374611</span> <button class="enlace" type="button" id="copiar">Copiar</button></p>
-      <p>Descargá el mapa antes de salir, por si te quedás sin señal en la ruta.</p>
+      <figure class="ruta marco"><img src="assets/fotos/ruta-1600.webp" srcset="assets/fotos/ruta-900.webp 900w, assets/fotos/ruta-1600.webp 1600w" sizes="(max-width:800px) 100vw, 55vw" width="1600" height="1066" loading="lazy" alt="Camino recto entre árboles hacia la cordillera nevada, en Mendoza"></figure>
     </div>
-    <svg class="mapa" viewBox="0 0 720 460" role="img" aria-label="Esquema del camino: desde Mendoza por la Ruta 40 hasta Tunuyán, y de ahí por la Ruta Provincial 94 hasta La Cantera">
-      <path d="M0 460V150l46-70 40 58 52-104 60 118 34-40 46 92-26 90 20 166z" fill="#A9A6BC"/>
-      <path d="m138 34 60 118 34-40 46 92-26 90 20 166H150l22-150-40-96z" fill="#7F7A97"/>
-      <path d="m138 34-34 68 14 18 14-16 12 22 18-14 8 8z" fill="#F5F7F6"/>
-      <path d="M590-10C572 90 612 170 584 330S600 430 596 480" fill="none" stroke="#35182F" stroke-width="16"/>
-      <path d="M588 312C500 322 470 270 390 288S290 262 236 268" fill="none" stroke="#35182F" stroke-width="16"/>
-      <path d="M588 312C500 322 470 270 390 288S290 262 236 268" fill="none" stroke="#E9B824" stroke-width="6"/>
-      <g fill="#35182F" font-family="Rosario,sans-serif" font-size="22" font-weight="600">
-        <circle cx="592" cy="64" r="15" fill="#F5F7F6" stroke="#35182F" stroke-width="7"/><text x="568" y="60" text-anchor="end">Mendoza</text>
-        <circle cx="588" cy="312" r="15" fill="#F5F7F6" stroke="#35182F" stroke-width="7"/><text x="614" y="350">Tunuyán</text>
-        <text x="618" y="196">Ruta 40</text><text x="450" y="342" text-anchor="middle">Ruta Provincial 94</text>
-      </g>
-      <path d="m236 262-34-54 10-46 50-8 16 48z" fill="#B9402A"/><path d="m222 176 32-5 8 28-28 8z" fill="#F5F7F6"/>
-      <text x="290" y="196" fill="#35182F" font-family="Sansita,serif" font-weight="800" font-size="34">La Cantera</text>
-      <text x="560" y="440" text-anchor="end" fill="#35182F" font-family="Rosario,sans-serif" font-size="17">Esquema sin escala</text>
-    </svg>
   </section>
 </main>
 
 <footer class="pie">
-  <p class="marca">La Cantera <span>Restó</span></p>
-  <p>Ruta Provincial 94, Los Chacayes, Tunuyán, Mendoza<br>Sábados de 13 a 15:45, domingos de 12:30 a 15:45</p>
-  <p><a href="tel:+542617524033">0261 752-4033</a><br>4,9 en Google, con 447 reseñas (diciembre de 2026)</p>
-  <p class="credito">Demo hecha por <a href="https://cumbresdigitales.com.ar" target="_blank" rel="noopener">Cumbres Digitales</a>. Ilustraciones propias; se reemplazan por fotos del restaurante.</p>
+  <p class="pie-marca">La Cantera</p>
+  <div class="pie-datos">
+    <p>Ruta Provincial 94, Los Chacayes<br>Tunuyán, Mendoza</p>
+    <p>Sábados de 13 a 15:45<br>Domingos de 12:30 a 15:45</p>
+    <p><a class="sub" href="tel:+542617524033">0261 752-4033</a><br>4,9 en Google con 447 reseñas</p>
+  </div>
+  <p class="credito">Demo de <a href="https://cumbresdigitales.com.ar" target="_blank" rel="noopener">Cumbres Digitales</a>. La carta y las reservas son de muestra. Fotos del local, la tabla, los ñoquis, la milanesa y el flan: La Cantera en Tripadvisor. Las demás son ilustrativas, de Unsplash: Anton, Diego Arenas de Rodrigo, Rafael Hoyos Weht, Lorenzo Tomassetti, iman zaker, José Ignacio Pompé, blackieshoot, celso costa y Rick Barrett.</p>
 </footer>
+
+<dialog id="lupa" aria-label="Foto ampliada"><img alt=""><button type="button" class="boton"><span>Cerrar</span></button></dialog>
 <script src="carta.js"></script>
 <script src="app.js"></script>
 </body>

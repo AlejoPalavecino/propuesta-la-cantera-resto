@@ -16,19 +16,55 @@ const EJEMPLO = [
   { hora: '14:00', nombre: 'Reserva de ejemplo C', personas: 6 },
 ];
 const MAX = 12;
+const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
 
-// Carta
+// Carta: la foto acompaña al plato que se está mirando
+const visor = $('visor');
+const filas = [];
 for (const { grupo, platos } of CARTA) {
   const ul = el('ul');
   for (const p of platos) {
-    const texto = el('span', { className: 'plato' }, el('b', { textContent: p.nombre }));
-    if (p.detalle) texto.append(el('span', { textContent: p.detalle }));
-    const li = el('li', {}, texto);
-    if (p.precio) li.append(el('span', { className: 'precio', textContent: '$ ' + p.precio.toLocaleString('es-AR') }));
+    const src = `assets/fotos/plato-${p.foto}.webp`;
+    const pie = p.propia ? 'Servido en La Cantera' : 'Foto ilustrativa';
+    const grande = el('img', { src, alt: '', loading: 'lazy' });
+    visor.append(grande);
+    const boton = el('button', { type: 'button' },
+      el('b', { textContent: p.nombre }),
+      el('span', { className: 'detalle', textContent: p.detalle }));
+    if (p.precio) boton.append(el('span', { className: 'precio', textContent: '$ ' + p.precio.toLocaleString('es-AR') }));
+    const plegable = el('div', { className: 'plegable' }, el('div', {},
+      el('img', { src, alt: p.nombre, loading: 'lazy' }), el('small', { textContent: pie })));
+    const li = el('li', {}, boton, plegable);
+    const fila = { li, boton, grande, pie, nombre: p.nombre };
+    filas.push(fila);
+    boton.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') mostrar(fila); });
+    boton.addEventListener('focus', () => { if (boton.matches(':focus-visible')) mostrar(fila); });
+    boton.addEventListener('click', () => {
+      mostrar(fila);
+      const abrir = !li.classList.contains('abierto');
+      filas.forEach((f) => { f.li.classList.remove('abierto'); if (angosta.matches) f.boton.setAttribute('aria-expanded', 'false'); });
+      li.classList.toggle('abierto', abrir);
+      if (angosta.matches) boton.setAttribute('aria-expanded', String(abrir));
+    });
     ul.append(li);
   }
   $('lista-carta').append(el('div', { className: 'grupo' }, el('h3', { textContent: grupo }), ul));
 }
+const angosta = matchMedia('(max-width: 800px)');
+let capa = 1;
+function mostrar(fila) {
+  if (fila.li.classList.contains('activo')) return;
+  filas.forEach((f) => { f.li.classList.toggle('activo', f === fila); f.grande.classList.toggle('visible', f === fila); });
+  fila.grande.style.zIndex = ++capa;
+  $('visor-pie').textContent = `${fila.nombre}. ${fila.pie}.`;
+}
+mostrar(filas[0]);
+if (angosta.matches) { filas[0].li.classList.add('abierto'); filas.forEach((f, i) => f.boton.setAttribute('aria-expanded', String(i === 0))); }
+// Al recorrer la carta con el scroll, la foto sigue al plato que queda en el centro
+const guia = new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.isIntersecting) mostrar(filas.find((f) => f.li === e.target));
+}), { rootMargin: '-48% 0px -48% 0px' });
+filas.forEach((f) => guia.observe(f.li));
 
 // Próximos cuatro mediodías abiertos
 const proximas = () => {
@@ -68,14 +104,18 @@ function pintarHoras() {
 }
 const cuantos = (n) => (n === 1 ? '1 persona' : `${n} personas`);
 function pintarBoton() {
-  $('personas').textContent = estado.personas;
+  const salida = $('personas');
+  if (salida.textContent !== String(estado.personas)) {
+    const sube = estado.personas > Number(salida.textContent);
+    salida.textContent = estado.personas;
+    if (!sinMovimiento.matches) salida.animate([{ transform: `translateY(${sube ? 60 : -60}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  }
   $('menos').disabled = estado.personas <= 1;
   $('mas').disabled = estado.personas >= MAX;
 }
 $('menos').addEventListener('click', () => { estado.personas = Math.max(1, estado.personas - 1); pintarBoton(); });
 $('mas').addEventListener('click', () => { estado.personas = Math.min(MAX, estado.personas + 1); pintarBoton(); });
 
-const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
 const irA = (nodo) => nodo.scrollIntoView({ behavior: sinMovimiento.matches ? 'auto' : 'smooth', block: 'start' });
 document.querySelectorAll('[data-dia]').forEach((b) => b.addEventListener('click', () => {
   estado.fecha = FECHAS.findIndex((d) => d.getDay() === Number(b.dataset.dia));
@@ -83,7 +123,7 @@ document.querySelectorAll('[data-dia]').forEach((b) => b.addEventListener('click
   $('listo').hidden = true;
   pintarFechas();
   pintarHoras();
-  irA($('reservar'));
+  irA(document.querySelector('.res-cuerpo'));
   $('fechas').querySelector('input:checked').focus({ preventScroll: true });
 }));
 
@@ -118,7 +158,7 @@ $('form').addEventListener('submit', (ev) => {
   $('form').hidden = true;
   $('listo').hidden = false;
   $('listo').focus({ preventScroll: true });
-  irA($('reservar'));
+  irA(document.querySelector('.res-cuerpo'));
 });
 $('otra').addEventListener('click', () => { $('listo').hidden = true; $('form').hidden = false; $('nombre').focus(); });
 
@@ -130,9 +170,75 @@ $('copiar').addEventListener('click', async () => {
     getSelection().selectAllChildren($('coord'));
     $('copiar').textContent = 'Seleccionadas, copialas con el teclado';
   }
-  setTimeout(() => ($('copiar').textContent = 'Copiar'), 2500);
+  setTimeout(() => ($('copiar').textContent = 'Copiar coordenadas'), 2500);
 });
 
 pintarFechas();
 pintarHoras();
 pintarBoton();
+
+// Movimiento ligado al scroll: el frente se acerca y el panorama se abre
+const limitar = (x) => Math.min(1, Math.max(0, x));
+const suave = (x) => x * x * (3 - 2 * x);
+const portada = $('inicio');
+const panorama = $('panorama');
+let pendiente = false;
+function alDesplazar() {
+  pendiente = false;
+  const y = scrollY;
+  $('cabecera').classList.toggle('solida', y > portada.offsetHeight - innerHeight * 0.9 || (sinMovimiento.matches && y > 40));
+  if (sinMovimiento.matches) return;
+  const p = limitar(y / (portada.offsetHeight - innerHeight));
+  if (y < portada.offsetHeight) {
+    $('frente').style.transform = `scale(${1 + suave(p) * 0.55})`;
+    $('portada-texto').style.opacity = 1 - limitar(p * 2.2);
+    $('portada-texto').style.transform = `translateY(${-p * 70}px)`;
+  }
+  const r = panorama.getBoundingClientRect();
+  if (r.top < innerHeight && r.bottom > 0) {
+    const q = suave(limitar((innerHeight - r.top) / (innerHeight * 0.85)));
+    panorama.style.clipPath = `inset(${(1 - q) * 14}% ${(1 - q) * 18}%)`;
+    panorama.firstElementChild.style.transform = `scale(${1.22 - q * 0.17})`;
+  }
+}
+const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(alDesplazar); } };
+addEventListener('scroll', pedir, { passive: true });
+addEventListener('resize', pedir);
+alDesplazar();
+
+// Cada foto se descubre una sola vez
+const vigia = new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add('vista'); vigia.unobserve(e.target); }
+}), { threshold: 0.18 });
+document.querySelectorAll('.marco').forEach((m) => vigia.observe(m));
+
+// Ampliar fotos: la foto crece desde su lugar
+const lupa = $('lupa');
+let origen = null;
+const curva = { duration: 480, easing: 'cubic-bezier(.2,.75,.2,1)' };
+const desde = (img) => {
+  const a = origen.getBoundingClientRect(), b = img.getBoundingClientRect();
+  return { transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px, ${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${a.width / b.width})` };
+};
+document.querySelectorAll('.ampliar').forEach((b) => b.addEventListener('click', async () => {
+  origen = b.querySelector('img');
+  const img = lupa.querySelector('img');
+  img.src = origen.currentSrc || origen.src;
+  img.alt = origen.alt;
+  await img.decode().catch(() => {});
+  lupa.showModal();
+  if (!sinMovimiento.matches) img.animate([desde(img), { transform: 'none' }], curva);
+}));
+async function cerrarLupa() {
+  if (!lupa.open) return;
+  const img = lupa.querySelector('img');
+  if (!sinMovimiento.matches) {
+    lupa.classList.add('cerrando');
+    await img.animate([{ transform: 'none' }, desde(img)], { ...curva, duration: 340, fill: 'forwards' }).finished;
+    img.getAnimations().forEach((a) => a.cancel());
+    lupa.classList.remove('cerrando');
+  }
+  lupa.close();
+}
+lupa.addEventListener('click', cerrarLupa);
+lupa.addEventListener('cancel', (e) => { e.preventDefault(); cerrarLupa(); });
