@@ -1,0 +1,175 @@
+@font-face{font-family:Sansita;font-weight:700;font-display:swap;src:url(assets/fonts/sansita-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Sansita;font-weight:800;font-display:swap;src:url(assets/fonts/sansita-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Rosario;font-weight:400;font-display:swap;src:url(assets/fonts/rosario-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Rosario;font-weight:600;font-display:swap;src:url(assets/fonts/rosario-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Rosario;font-weight:700;font-display:swap;src:url(assets/fonts/rosario-latin-700-normal.woff2) format("woff2")}
+:root{
+  --berenjena:#35182F; --berenjena-2:#4B2743; --liquen:#E9B824; --cielo:#CFE0E8;
+  --nieve:#F5F7F6; --piedra:#77728C; --brasa:#A33C28; --pasto:#C2B75E;
+  --margen:clamp(1.25rem,5vw,5rem);
+  --t1:clamp(2.7rem,6.2vw,5.6rem); --t2:clamp(2.2rem,4.4vw,3.8rem); --t3:1.55rem;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:4.4rem;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.125rem/1.55 Rosario,"Trebuchet MS",sans-serif;color:var(--berenjena);background:var(--nieve)}
+h1,h2,h3,p,ul,figure,fieldset{margin:0;padding:0;border:0}
+h1,h2,h3{font-family:Sansita,Georgia,serif;font-weight:800;line-height:1.02;text-wrap:balance}
+h2{font-size:var(--t2)} h3{font-size:var(--t3)}
+img,svg{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brasa);outline-offset:3px}
+.saltar{position:absolute;left:-999px;z-index:9;background:var(--nieve);padding:.75rem 1rem}
+.saltar:focus{left:0;top:0}
+.demo{background:var(--berenjena);color:var(--nieve);font-size:.95rem;padding:.45rem var(--margen)}
+.boton{display:inline-block;white-space:nowrap;background:var(--berenjena);color:var(--nieve);font-weight:700;text-decoration:none;border:0;padding:.7rem 1.2rem;border-radius:4px 7px 5px 8px;line-height:1.3}
+.boton:hover{background:var(--berenjena-2)}
+.boton.claro{background:var(--nieve);color:var(--berenjena)}
+.boton.claro:hover{background:#fff}
+.enlace{background:none;border:0;padding:.35rem 0;text-decoration:underline;text-underline-offset:.2em;font-weight:600}
+.nota{font-size:1rem}
+.carta-lado>h2+p{margin-top:1.1rem}
+
+.cabecera{position:sticky;top:0;z-index:5;background:var(--cielo);display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem var(--margen)}
+.marca{font:800 1.7rem/1 Sansita,Georgia,serif;text-decoration:none;white-space:nowrap}
+.marca span{font-weight:700}
+.cabecera nav{display:flex;align-items:center;gap:1.75rem}
+.cabecera nav a:not(.boton){text-decoration:none;font-weight:600;padding:.5rem 0}
+.cabecera nav a:not(.boton):hover{text-decoration:underline}
+
+/* Portada: el muro de piedra es la semana */
+.portada{position:relative;background:var(--cielo);overflow:hidden;min-height:min(calc(100svh - 6.9rem),58rem);display:flex;flex-direction:column}
+.portada-texto{position:relative;z-index:1;padding:clamp(1.5rem,4vh,3.5rem) var(--margen) 0;max-width:calc(var(--margen) + 62rem)}
+.portada h1{font-size:var(--t1)}
+.portada-texto p{font-size:1.3rem;line-height:1.45;max-width:27rem;margin-top:1.1rem}
+.paisaje{position:absolute;inset:auto 0 0;width:100%;height:95%;object-fit:cover;object-position:62% 100%;padding-bottom:2.5rem;background:linear-gradient(transparent 80%,var(--pasto) 80%)}
+.pirca{position:relative;z-index:1;margin-top:auto;padding:clamp(7rem,24vh,15rem) var(--margen) 0;display:grid;grid-template-columns:repeat(5,1fr) 2.6fr 3fr;gap:.45rem;align-items:end}
+.piedra{display:flex;align-items:center;justify-content:center;background:#8D88A1;min-height:4.4rem;font-weight:600;border:0;padding:.5rem}
+.piedra abbr{text-decoration:none}
+.p1{clip-path:polygon(4% 12%,92% 0,100% 100%,0 100%)}
+.p2{clip-path:polygon(0 4%,95% 14%,100% 100%,3% 100%);min-height:5rem;background:#A9A6BC}
+.p3{clip-path:polygon(6% 0,100% 9%,96% 100%,0 100%)}
+.p4{clip-path:polygon(0 14%,88% 0,100% 40%,100% 100%,0 100%);min-height:4.8rem;background:#9D99B0}
+.p5{clip-path:polygon(3% 5%,97% 0,100% 100%,0 100%);background:#A9A6BC}
+.abierta{flex-direction:column;align-items:flex-start;background:var(--liquen);padding:1.5rem 1.8rem 1.1rem;text-align:left;line-height:1.25;transition:background-color .15s}
+.abierta:hover{background:#F6CB45}
+.abierta:focus-visible{outline:none;background:var(--nieve)}
+.abierta strong{font:800 clamp(1.8rem,3vw,2.7rem)/1 Sansita,serif}
+.abierta span{font-size:1.25rem;font-weight:700;margin:.3rem 0 .5rem}
+.abierta em{font-style:normal;text-decoration:underline;text-underline-offset:.2em;font-weight:600}
+.p6{clip-path:polygon(2% 9%,60% 0,98% 7%,100% 100%,0 100%)}
+.p7{clip-path:polygon(0 5%,42% 9%,96% 0,100% 100%,1% 100%);padding-top:2rem}
+
+/* La mesa vista desde arriba */
+.mesa{background:var(--berenjena);color:var(--nieve);padding:clamp(4rem,8vw,7rem) var(--margen);display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem;overflow:hidden}
+.mesa-intro{grid-column:1/6;grid-row:1;align-self:center}
+.mesa-intro p{font-size:1.3rem;line-height:1.45;margin-top:1.2rem;max-width:27rem}
+.pan{grid-column:6/13;grid-row:1;width:100%;transform:rotate(2deg) translateX(3%)}
+.mesa figcaption b{display:block;font:800 var(--t3)/1.1 Sansita,serif;margin-bottom:.3rem}
+.mesa figcaption{max-width:19rem;margin-top:1rem}
+.mesa figure img{width:100%}
+.f-emp{grid-column:1/5;grid-row:2;margin-top:5.5rem}
+.f-emp img{transform:rotate(-4deg)}
+.f-rav{grid-column:5/10;grid-row:2;margin-top:2.5rem}
+.f-flan{grid-column:10/13;grid-row:2;margin-top:8.5rem}
+
+.carta{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,7vw,7rem);padding:clamp(4rem,8vw,7rem) var(--margen)}
+.carta-lado{position:sticky;top:6rem;align-self:start}
+.carta-lado p{margin-top:1.1rem;max-width:27rem}
+.carta-lado .nota{border:2px dashed var(--piedra);padding:.9rem 1.1rem;margin-top:1.8rem}
+.grupo{display:grid;grid-template-columns:11rem 1fr;gap:1.5rem;padding:1.6rem 0;border-top:3px solid var(--berenjena)}
+.grupo h3{color:var(--brasa);padding-top:.2rem}
+.grupo ul{list-style:none;display:grid;gap:1.1rem}
+.grupo li{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.plato b{display:block;font-size:1.35rem;line-height:1.3}
+.plato span{display:block}
+.precio{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.reservar{background:var(--liquen);padding:clamp(4rem,8vw,6.5rem) var(--margen);display:grid;grid-template-columns:4fr 8fr;gap:clamp(2rem,5vw,5rem)}
+.res-cab p{margin-top:1.1rem;font-size:1.3rem;line-height:1.45;max-width:22rem}
+form{display:grid;gap:1.7rem}
+legend,label:not(.opcion),.etq{display:block;font-weight:700;margin-bottom:.5rem;padding:0}
+label small{font-weight:400;font-size:1rem}
+.fechas{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
+.horas{display:flex;flex-wrap:wrap;gap:.6rem}
+.opcion{position:relative;cursor:pointer}
+.opcion input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.opcion span{display:block;background:var(--nieve);padding:.75rem 1.1rem;border-radius:5px 8px 4px 7px;font-weight:600;min-height:3rem}
+.opcion b{display:block;font:800 1.45rem/1.15 Sansita,serif}
+.opcion small{font-size:1rem;font-weight:400}
+.opcion:hover span{background:#fff}
+.opcion input:checked+span{background:var(--berenjena);color:var(--nieve)}
+.opcion input:focus-visible+span{outline:3px solid var(--brasa);outline-offset:3px}
+.fila{display:grid;grid-template-columns:auto 1fr 1fr;gap:1.2rem}
+input:not([type=radio]){width:100%;background:var(--nieve);border:2px solid var(--berenjena);border-radius:5px;padding:.65rem .85rem;height:3.2rem}
+input::placeholder{color:#6A5A67;opacity:1}
+[aria-invalid=true]{border-color:var(--brasa)!important}
+.error{font-weight:600;color:#7A2012;margin-top:.35rem;font-size:1rem}
+.paso{display:flex;align-items:center;background:var(--nieve);border:2px solid var(--berenjena);border-radius:5px;height:3.2rem}
+.paso button{width:3rem;height:100%;background:none;border:0;font-size:1.5rem;font-weight:700;line-height:1}
+.paso button:disabled{opacity:.35;cursor:default}
+.paso output{min-width:2.2rem;text-align:center;font-weight:700;font-size:1.25rem}
+.grande{font-size:1.25rem;padding:1rem 1.8rem;justify-self:start}
+.listo{display:grid;grid-template-columns:1fr 1.25fr;gap:1.2rem;align-items:start;outline:none}
+.ticket{background:var(--berenjena);color:var(--nieve);padding:2.2rem 1.8rem 1.8rem;clip-path:polygon(0 3%,55% 0,100% 4%,99% 97%,40% 100%,1% 98%)}
+.ticket h3{font-size:2.1rem}
+.ticket p{margin:1rem 0 1.2rem;font-size:1.2rem;overflow-wrap:anywhere}
+.ticket :focus-visible{outline-color:var(--liquen)}
+.panel{background:var(--nieve);padding:1.6rem}
+.panel>p{margin-top:.5rem}
+table{width:100%;border-collapse:collapse;margin:1rem 0}
+th{text-align:left;font-weight:600;font-size:1rem}
+td,th{padding:.5rem .6rem;border-bottom:1px solid #C9C5D2;vertical-align:top;overflow-wrap:anywhere}
+td:last-child,th:last-child{text-align:right}
+td small{display:block;font-size:1rem}
+.nueva td{background:var(--liquen);font-weight:700}
+.nueva small{font-weight:400}
+
+.llegar{background:var(--cielo);padding:clamp(4rem,8vw,7rem) var(--margen);display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.lle-texto>p{margin-top:1.1rem;max-width:29rem}
+.acciones{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+.coord .enlace{margin-left:.4rem}
+.mapa{width:100%}
+
+.pie{background:var(--berenjena);color:var(--nieve);padding:3.5rem var(--margen) 2.5rem;display:grid;grid-template-columns:1.2fr 1.6fr 1.4fr;gap:2rem}
+.pie .marca{font-size:2.2rem}
+.pie .credito{grid-column:1/-1;font-size:1rem}
+.pie :focus-visible,.mesa :focus-visible{outline-color:var(--liquen)}
+
+@media (max-width:900px){
+  .mesa{grid-template-columns:1fr 1fr;row-gap:3rem}
+  .mesa-intro,.pan{grid-column:1/-1;grid-row:auto}
+  .pan{transform:rotate(2deg);max-width:34rem}
+  .f-rav{grid-column:1/-1;grid-row:auto;margin:0;max-width:32rem;justify-self:end}
+  .f-emp,.f-flan{grid-column:auto;grid-row:auto;margin:0;align-self:end}
+  .f-rav{order:1}
+  .f-flan img{max-width:13rem}
+  .mesa figure{align-self:start}
+  .carta,.reservar,.llegar{grid-template-columns:1fr}
+  .carta-lado{position:static}
+  .pie{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .demo{font-size:.9rem}
+  .cabecera .marca{font-size:1.25rem}
+  .cabecera{padding-block:.6rem;gap:.5rem}
+  .cabecera nav{gap:.9rem}
+  .cabecera nav a[href="#llegar"]{display:none}
+  .cabecera .boton{padding:.65rem .8rem;font-size:1rem}
+  .portada{min-height:auto}
+  .portada-texto p{font-size:1.15rem}
+  .paisaje{height:70%;object-position:66% 100%;padding-bottom:9rem;background:linear-gradient(transparent 60%,var(--pasto) 60%)}
+  .pirca{grid-template-columns:repeat(10,1fr);padding-top:17rem;gap:.35rem}
+  .piedra{grid-column:span 2;min-height:3.2rem;padding:.3rem}
+  .abierta{grid-column:span 5;padding:1.3rem 1rem 1rem}
+  .abierta span{font-size:1.1rem}
+  .grupo{grid-template-columns:1fr;gap:.8rem}
+  .fechas{grid-template-columns:1fr 1fr}
+  .fila{grid-template-columns:1fr}
+  .listo{grid-template-columns:1fr}
+  .grande{width:100%}
+}
+@media (max-width:375px){.cabecera nav a:not(.boton){display:none}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
